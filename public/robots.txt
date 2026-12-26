@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://furionall.com.br/sitemap.xml
