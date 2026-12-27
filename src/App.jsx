@@ -57,7 +57,7 @@ export default function App() {
         <nav aria-label="Navegação principal" className={menu?"mobile-open":""} onClick={()=>setMenu(false)}>
           <a href="#inicio" className="nav-home">Início</a><a href="#servicos">Serviços</a>
           <a href="#impressao3d">Impressão 3D</a>
-          <a href="#projetos">Destaques</a>
+          <a href="#projetos">Destaques</a><a href="./loja/">Loja</a>
           <a href="#seguranca">Toolbox</a><a href="#contato">Contato</a>
         </nav>
         <div className="header-actions"><button className="mobile-menu" type="button" aria-label={menu?"Fechar menu":"Abrir menu"} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?"×":"☰"}</button><button type="button" className="theme-toggle" aria-label={dark?"Ativar tema claro":"Ativar tema escuro"} aria-pressed={dark} onClick={()=>setDark(!dark)}>{dark?"☀":"☾"}</button><a
@@ -129,7 +129,7 @@ export default function App() {
           {services.map((service, index) => (
             <article key={service.name} className={"animated-sector sector-"+index}><SectorMotion index={index}/>
               <h3>{service.name}</h3>{service.consult && <small className="consult-label">Sob consulta</small>}
-              <p>{service.items}</p>
+              <p>{service.items}</p><a className="sector-link" href={"./"+["comunicacao-visual","impressao-3d","solucoes-digitais","tecnologia","personalizados","seguranca"][index]+"/"}>Conhecer serviços ↗</a>
               <a className="sector-link" href={`https://wa.me/5544998705407?text=${encodeURIComponent("Olá! Gostaria de consultar os serviços de " + service.name)}`} target="_blank" rel="noreferrer">{service.consult ? "Consultar disponibilidade" : "Solicitar orçamento"} ↗</a>
             </article>
           ))}
